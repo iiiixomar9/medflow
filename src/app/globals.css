@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
+  --background: #fafbfc;
   --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #0f172a;
@@ -13,79 +13,52 @@
   --secondary-foreground: #0f172a;
   --muted: #f1f5f9;
   --muted-foreground: #64748b;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
+  --accent: #ecfdf5;
+  --accent-foreground: #065f46;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --border: #e2e8f0;
   --input: #e2e8f0;
   --ring: #10b981;
-  --radius: 0.75rem;
-  
-  /* Theme tokens - Medical Mint default */
-  --theme-primary: 16 185 129;
-  --theme-accent: 5 150 105;
-  --theme-bg: 248 250 252;
-  --theme-card: 255 255 255;
-  --theme-text: 15 23 42;
-  --theme-muted: 100 116 139;
+  --radius: 0.875rem;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.06), 0 2px 4px -2px rgb(0 0 0 / 0.04);
 }
 
 .dark {
-  --background: #0f172a;
+  --background: #0b1220;
   --foreground: #f8fafc;
-  --card: #1e293b;
+  --card: #111827;
   --card-foreground: #f8fafc;
-  --popover: #1e293b;
+  --popover: #111827;
   --popover-foreground: #f8fafc;
-  --primary: #10b981;
-  --primary-foreground: #ffffff;
-  --secondary: #334155;
+  --primary: #34d399;
+  --primary-foreground: #022c22;
+  --secondary: #1e293b;
   --secondary-foreground: #f8fafc;
-  --muted: #334155;
+  --muted: #1e293b;
   --muted-foreground: #94a3b8;
-  --accent: #334155;
-  --accent-foreground: #f8fafc;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: #334155;
-  --input: #334155;
-  --ring: #10b981;
+  --accent: #064e3b;
+  --accent-foreground: #d1fae5;
+  --destructive: #f87171;
+  --destructive-foreground: #450a0a;
+  --border: #1e293b;
+  --input: #1e293b;
+  --ring: #34d399;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4);
 }
 
-/* Theme variants will be applied via data-theme attribute */
-[data-theme="medical-mint"] {
-  --primary: #10b981;
-  --ring: #10b981;
-}
-[data-theme="midnight"] {
-  --primary: #3b82f6;
-  --ring: #3b82f6;
-}
-[data-theme="ocean-blue"] {
-  --primary: #0ea5e9;
-  --ring: #0ea5e9;
-}
-[data-theme="lavender"] {
-  --primary: #a855f7;
-  --ring: #a855f7;
-}
-[data-theme="sandstone"] {
-  --primary: #d97706;
-  --ring: #d97706;
-}
-[data-theme="rose-quartz"] {
-  --primary: #e11d48;
-  --ring: #e11d48;
-}
-[data-theme="forest"] {
-  --primary: #059669;
-  --ring: #059669;
-}
-[data-theme="pure-minimal"] {
-  --primary: #64748b;
-  --ring: #64748b;
-}
+[data-theme="medical-mint"] { --primary: #10b981; --ring: #10b981; }
+[data-theme="midnight"] { --primary: #60a5fa; --ring: #60a5fa; }
+[data-theme="ocean-blue"] { --primary: #38bdf8; --ring: #38bdf8; }
+[data-theme="lavender"] { --primary: #c084fc; --ring: #c084fc; }
+[data-theme="sandstone"] { --primary: #fbbf24; --ring: #fbbf24; }
+[data-theme="rose-quartz"] { --primary: #fb7185; --ring: #fb7185; }
+[data-theme="forest"] { --primary: #34d399; --ring: #34d399; }
+[data-theme="pure-minimal"] { --primary: #94a3b8; --ring: #94a3b8; }
 
 @theme inline {
   --color-background: var(--background);
@@ -104,7 +77,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-arabic: var(--font-ibm-plex-arabic), system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -112,22 +85,42 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+* { border-color: var(--border); }
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.011em;
 }
 
-[dir="rtl"] body {
-  font-family: var(--font-arabic);
+[dir="rtl"] body { font-family: var(--font-arabic); }
+
+button, a, input { transition: all 0.15s ease; }
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
-/* Compact density */
-[data-density="compact"] {
-  --spacing-unit: 0.75rem;
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
 }
-[data-density="comfortable"] {
-  --spacing-unit: 1rem;
+
+.progress-bar {
+  height: 6px;
+  background: var(--muted);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.4s ease;
 }
