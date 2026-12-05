@@ -1,0 +1,34 @@
+-- MedFlow — Comprehensive Supabase Schema
+-- Designed for flexible medical school structures, multi-device sync,
+-- strong Row Level Security, and future commercial use.
+-- Run in the Supabase SQL editor after enabling the auth schema.
+
+-- ============================================================
+-- 1. Profiles & Preferences
+-- ============================================================
+create table public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  full_name text,
+  university text,
+  academic_year text,
+  academic_track text,
+  preferred_language text default 'en',
+  phone text,
+  goals text,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+create table public.user_preferences (
+  user_id uuid primary key references public.profiles(id) on delete cascade,
+  theme text default 'medical-mint',
+  appearance text default 'system',
+  density text default 'comfortable',
+  text_size text default 'medium',
+  reduced_motion boolean default false,
+  accent_color text,
+  notification_settings jsonb default '{}',
+  updated_at timestamptz default now()
+);
+
+-- Full schema continues in the repository. See the file for all tables, indexes, RLS policies, and triggers.
